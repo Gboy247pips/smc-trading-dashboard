@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SMC Trading Dashboard</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <!-- LOCK SCREEN -->
+    <div id="lockScreen" class="lockScreen">
+        <div class="lockBox">
+            <div class="brandIcon" style="font-size:40px;">⚡</div>
+            <h2>G-Pips Industries</h2>
+            <p style="color:#aaa;">Enter Access Code</p>
+            <input type="password" id="accessCodeInput" placeholder="Access Code" autocomplete="off">
+            <button id="unlockBtn">ENTER</button>
+            <p id="lockError" style="color:#ff4444; display:none;">Incorrect code. Try again.</p>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="mainHeader">
+        <div class="brand">
+            <span class="brandIcon">⚡</span>
+            <h2>G-Pips Industries</h2>
+        </div>
+        <div class="headerTag">SMC Trading Intelligence Terminal</div>
+    </header>
+
+    <div class="container">
+
+        <h1>🔥 SMC MARKET SESSION DASHBOARD</h1>
+
+        <div class="nav">
+            <button id="dashboardBtn">🔥 Market Dashboard</button>
+            <button id="trackerBtn">📊 Win Rate Tracker</button>
+            <button id="markupBtn">🖼 Chart Markup</button>
+        </div>
+
+        <div class="clock">
+            Nigeria Time (WAT): <span id="time"></span>
+        </div>
+
+        <div class="sessionStatus">
+            <h2>⚡ LIVE MARKET SESSION</h2>
+            <div class="activeBox">
+                <h1 id="activeSession"></h1>
+                <p id="sessionMessage"></p>
+                <div class="countdown">
+                    ⏳ Session Ends In: <span id="sessionCountdown">00:00:00</span>
+                </div>
+                <div class="progress">
+                    <div id="sessionProgress"></div>
+                </div>
+                <p class="next">Next Session: <span id="nextSession"></span></p>
+            </div>
+        </div>
+
+        <div class="selector">
+            <label>Select Pair</label>
+            <select id="pairSelect">
+                <option value="NASDAQ">NASDAQ</option>
+                <option value="GBPJPY">GBPJPY</option>
+                <option value="GBPUSD">GBPUSD</option>
+                <option value="EURUSD">EURUSD</option>
+                <option value="USDJPY">USDJPY</option>
+                <option value="BTCUSD">BTCUSD</option>
+            </select>
+        </div>
+
+        <!-- DASHBOARD PAGE -->
+        <div class="card" id="dashboardPage">
+            <h2 id="pairName"></h2>
+
+            <div class="grid">
+                <div><h3>📊 Bias Timeframe</h3><p id="bias"></p></div>
+                <div><h3>🏗 Structure</h3><p id="structure"></p></div>
+                <div><h3>🎯 Entry</h3><p id="entry"></p></div>
+                <div><h3>🔥 Best Session</h3><p id="session"></p></div>
+                <div><h3>⏰ Trading Time WAT</h3><p id="timeRange"></p></div>
+                <div><h3>📈 Expected Move</h3><p id="move"></p></div>
+            </div>
+
+            <hr>
+
+            <h3>Market Behavior</h3>
+            <div class="sessionBox">
+                <p>🌏 Asia: <span id="asia"></span></p>
+                <p>🇬🇧 London: <span id="london"></span></p>
+                <p>🇺🇸 New York: <span id="ny"></span></p>
+            </div>
+
+            <h3>✅ SMC Entry Checklist</h3>
+            <ul class="check">
+                <li>☐ Higher timeframe bias confirmed</li>
+                <li>☐ Liquidity sweep happened</li>
+                <li>☐ H1 structure break confirmed</li>
+                <li>☐ M15 entry formed</li>
+                <li>☐ Trading inside correct session</li>
+            </ul>
+        </div>
+
+        <!-- TRACKER PAGE -->
+        <div id="trackerPage" style="display:none">
+            <div class="card">
+                <h2>📊 Pair Win Rate Tracker</h2>
+
+                <label>Select Pair</label>
+                <select id="tradePair">
+                    <option>NASDAQ</option>
+                    <option>GBPJPY</option>
+                    <option>GBPUSD</option>
+                    <option>EURUSD</option>
+                    <option>USDJPY</option>
+                    <option>BTCUSD</option>
+                </select>
+
+                <label>Result</label>
+                <select id="result">
+                    <option value="win">WIN</option>
+                    <option value="loss">LOSS</option>
+                </select>
+
+                <label>Pips / Points Made</label>
+                <input id="pips" type="number" placeholder="Example 80">
+
+                <button onclick="saveTrade()">SAVE TRADE</button>
+
+                <h3>Your Statistics</h3>
+                <div id="stats"></div>
+            </div>
+        </div>
+
+        <!-- MARKUP PAGE -->
+        <div id="markupPage" style="display:none">
+            <div class="markupGrid">
+
+                <div class="markupPanel" data-panel="1">
+                    <h3>Chart 1</h3>
+                    <input type="file" class="imgUpload" accept="image/*">
+                    <div class="markupToolbar">
+                        <button class="toolBtn active" data-tool="line">Line</button>
+                        <button class="toolBtn" data-tool="box">Box</button>
+                        <button class="toolBtn" data-tool="BOS">BOS</button>
+                        <button class="toolBtn" data-tool="CHoCH">CHoCH</button>
+                        <button class="toolBtn" data-tool="OB">Order Block</button>
+                        <button class="toolBtn" data-tool="LIQ">Liquidity</button>
+                        <button class="toolBtn" data-tool="HH">HH</button>
+                        <button class="toolBtn" data-tool="HL">HL</button>
+                        <button class="toolBtn" data-tool="LH">LH</button>
+                        <button class="toolBtn" data-tool="LL">LL</button>
+                    </div>
+                    <p class="activeToolLabel">Active tool: <span>line</span></p>
+                    <div class="toolbarRow">
+                        <button class="undoBtn">Undo</button>
+                        <button class="clearBtn">Clear</button>
+                        <button class="zoomInBtn">Zoom +</button>
+                        <button class="zoomOutBtn">Zoom -</button>
+                        <button class="saveImgBtn">Download PNG</button>
+                    </div>
+                    <div class="canvasWrap">
+                        <canvas class="markupCanvas"></canvas>
+                    </div>
+                </div>
+
+                <div class="markupPanel" data-panel="2">
+                    <h3>Chart 2</h3>
+                    <input type="file" class="imgUpload" accept="image/*">
+                    <div class="markupToolbar">
+                        <button class="toolBtn active" data-tool="line">Line</button>
+                        <button class="toolBtn" data-tool="box">Box</button>
+                        <button class="toolBtn" data-tool="BOS">BOS</button>
+                        <button class="toolBtn" data-tool="CHoCH">CHoCH</button>
+                        <button class="toolBtn" data-tool="OB">Order Block</button>
+                        <button class="toolBtn" data-tool="LIQ">Liquidity</button>
+                        <button class="toolBtn" data-tool="HH">HH</button>
+                        <button class="toolBtn" data-tool="HL">HL</button>
+                        <button class="toolBtn" data-tool="LH">LH</button>
+                        <button class="toolBtn" data-tool="LL">LL</button>
+                    </div>
+                    <p class="activeToolLabel">Active tool: <span>line</span></p>
+                    <div class="toolbarRow">
+                        <button class="undoBtn">Undo</button>
+                        <button class="clearBtn">Clear</button>
+                        <button class="zoomInBtn">Zoom +</button>
+                        <button class="zoomOutBtn">Zoom -</button>
+                        <button class="saveImgBtn">Download PNG</button>
+                    </div>
+                    <div class="canvasWrap">
+                        <canvas class="markupCanvas"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="mainFooter">
+        <div class="footerBrand">⚡ G-Pips Industries</div>
+        <div class="footerText">
+            Professional Market Analysis Dashboard<br>
+            © 2026 G-Pips Industries. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>
